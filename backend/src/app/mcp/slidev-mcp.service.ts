@@ -28,9 +28,15 @@ export class SlidevMcpService implements OnModuleInit {
     ) { }
 
     async onModuleInit() {
-        await this.ensureRepo();
-        // 初始化主题数据
-        await this.initializeThemes();
+        // await this.ensureRepo();
+        // 通过环境变量或配置控制是否初始化主题
+        // const shouldInitThemes = process.env.INIT_THEMES !== 'false';
+        // if (shouldInitThemes) {
+        //     await this.initializeThemes();
+        // } else {
+        //     this.logger.log('跳过主题初始化（INIT_THEMES=false）');
+        // }
+        this.logger.log('跳过主题初始化（INIT_THEMES=false）');
     }
 
     private async ensureRepo() {
@@ -132,9 +138,9 @@ export class SlidevMcpService implements OnModuleInit {
                 .filter(dirent => dirent.isDirectory())
                 .map(dirent => dirent.name);
 
-            // for (const themeName of themeDirs) {
-            //     await this.processTheme(themesPath, themeName);
-            // }
+            for (const themeName of themeDirs) {
+                await this.processTheme(themesPath, themeName);
+            }
 
             this.logger.log(chalk.green(`Themes initialization completed`));
         } catch (error) {
