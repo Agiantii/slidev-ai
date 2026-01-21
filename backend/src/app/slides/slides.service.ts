@@ -424,10 +424,10 @@ export class SlidesService {
                     throw new Error('NOT_FOUND:Slide project path not found');
                 }
                 this.slidesRepository.update(id, { processingStatus: 'markdown-saved' });
-                const screenshotPath = await this.slidevManager.captureScreenshot(id, absolutePath, slide);
-                if (screenshotPath) {
-                    this.slidesRepository.update(id, { coverFilename: path.basename(screenshotPath) });
-                }
+                // const screenshotPath = await this.slidevManager.captureScreenshot(id, absolutePath, slide);
+                // if (screenshotPath) {
+                //     this.slidesRepository.update(id, { coverFilename: path.basename(screenshotPath) });
+                // }
                 await this.slidevManager.buildSlidevProject(id, absolutePath);
                 this.slidesRepository.update(id, { processingStatus: 'completed' });
             });

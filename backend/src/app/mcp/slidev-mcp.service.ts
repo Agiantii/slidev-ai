@@ -132,9 +132,9 @@ export class SlidevMcpService implements OnModuleInit {
                 .filter(dirent => dirent.isDirectory())
                 .map(dirent => dirent.name);
 
-            for (const themeName of themeDirs) {
-                await this.processTheme(themesPath, themeName);
-            }
+            // for (const themeName of themeDirs) {
+            //     await this.processTheme(themesPath, themeName);
+            // }
 
             this.logger.log(chalk.green(`Themes initialization completed`));
         } catch (error) {
